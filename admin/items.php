@@ -161,8 +161,8 @@ include_once '../includes/header.php';
             <a href="items.php" class="sidebar-link active"><i class="fas fa-boxes"></i> All Items / Reports</a>
             <a href="claims.php" class="sidebar-link"><i class="fas fa-file-signature"></i> Claims Management <?php echo $total_pending_claims > 0 ? "<span class='text-gold'>($total_pending_claims)</span>" : ""; ?></a>
             <a href="users.php" class="sidebar-link"><i class="fas fa-users-cog"></i> User Accounts</a>
-            <a href="../user/profile.php" class="sidebar-link"><i class="fas fa-user-circle"></i> Profile Settings</a>
-            <a href="../user/add-item.php" class="sidebar-link"><i class="fas fa-plus-circle"></i> Post Admin Notice</a>
+            <a href="../student/profile.php" class="sidebar-link"><i class="fas fa-user-circle"></i> Profile Settings</a>
+            <a href="../student/add-item.php" class="sidebar-link"><i class="fas fa-plus-circle"></i> Post Admin Notice</a>
         </nav>
     </aside>
 
@@ -174,7 +174,7 @@ include_once '../includes/header.php';
                 <h2><i class="fas fa-boxes text-blue"></i> All Portal Items & Reports</h2>
                 <p>Manage, moderate, update status, or delete any reported item across the school portal.</p>
             </div>
-            <a href="../user/add-item.php" class="btn btn-primary"><i class="fas fa-plus"></i> Post New Report</a>
+            <a href="../student/add-item.php" class="btn btn-primary"><i class="fas fa-plus"></i> Post New Report</a>
         </div>
 
         <?php if (!empty($success_msg)): ?>
@@ -284,7 +284,7 @@ include_once '../includes/header.php';
                                         <div class="action-buttons-group" style="display:flex; flex-direction: column; justify-content: baseline;
                                         align-items: flex-start; gap: 0.3rem;">
                                             <a href="<?php echo $base_path; ?>item.php?id=<?php echo $item['id']; ?>" class="btn btn-outline" style="padding: 0.3rem 0.5rem; font-size: 0.8rem;" title="View Page"><i class="far fa-eye"></i></a>
-                                            <a href="../user/edit-item.php?id=<?php echo $item['id']; ?>" class="btn btn-primary" style="padding: 0.3rem 0.5rem; font-size: 0.8rem;" title="Edit Item"><i class="far fa-edit"></i></a>
+                                            <a href="../student/edit-item.php?id=<?php echo $item['id']; ?>" class="btn btn-primary" style="padding: 0.3rem 0.5rem; font-size: 0.8rem;" title="Edit Item"><i class="far fa-edit"></i></a>
                                             <form action="items.php" method="POST" onsubmit="return confirm('Are you sure you want to permanently delete this report?');" style="display: inline;">
                                                 <input type="hidden" name="action_type" value="delete_item">
                                                 <input type="hidden" name="item_id" value="<?php echo $item['id']; ?>">

@@ -37,8 +37,8 @@ $recent_result = mysqli_query($conn, $recent_items_query);
         <h1>Did you lose or find something on campus?</h1>
         <p>Welcome to the School Lost & Found Portal. Join our community to report lost belongings, return found items to their owners, and help keep our campus safe and organized!</p>
         <div class="hero-buttons">
-            <a href="user/add-item.php?type=lost" class="btn btn-primary btn-large"><i class="fas fa-search"></i> Report Lost Item</a>
-            <a href="user/add-item.php?type=found" class="btn btn-success btn-large"><i class="fas fa-hand-holding-heart"></i> Report Found Item</a>
+            <a href="student/add-item.php?type=lost" class="btn btn-primary btn-large"><i class="fas fa-search"></i> Report Lost Item</a>
+            <a href="student/add-item.php?type=found" class="btn btn-success btn-large"><i class="fas fa-hand-holding-heart"></i> Report Found Item</a>
         </div>
     </div>
     <div class="hero-graphic">

@@ -78,4 +78,17 @@ document.addEventListener('DOMContentLoaded', function() {
             alert.style.opacity = '1';
         }, 100);
     });
+
+    // toggle eye icon
+    let eyeClosed = document.getElementById('eye-icon');
+    let password = document.getElementById('password');
+    eyeClosed.addEventListener('click', ()=>{
+        if(password.type === 'password'){
+            password.type = 'text';
+            eyeClosed.classList.remove('bx-eye-slash');
+            eyeClosed.classList.add('bx-eye-alt');
+        }else{
+            password.type = 'password';
+        }
+    }) 
 });

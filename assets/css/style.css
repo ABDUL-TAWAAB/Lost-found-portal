@@ -517,11 +517,37 @@ a {
     grid-column: span 2;
 }
 
-.form-group {
+.form-group{
     display: flex;
     flex-direction: column;
     gap: 0.4rem;
 }
+
+.password-box{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-right: 3px;
+    border-radius: 6px;
+    border: 1px solid var(--border-gray);
+}
+
+.password-box i{
+    font-size:20px;
+}
+
+.form-group input[type='password']{
+    border: none;
+    width: 100%;
+    align-items: center;
+    padding: 0.65rem 0.85rem;
+    font-family: inherit;
+    font-size: 0.92rem;
+    outline: none;
+    transition: border-color 0.3s ease;   
+}
+
 
 .form-group label {
     font-size: 0.88rem;
@@ -533,9 +559,14 @@ a {
     color: var(--alert-red);
 }
 
-.form-group input, 
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="file"],
+.form-group input[type="date"], 
+.form-group input[type="tel"], 
 .form-group select, 
 .form-group textarea {
+    width: 100%;
     padding: 0.65rem 0.85rem;
     font-family: inherit;
     font-size: 0.92rem;
@@ -547,7 +578,8 @@ a {
 
 .form-group input:focus, 
 .form-group select:focus, 
-.form-group textarea:focus {
+.form-group textarea:focus,
+.form-group .password-box:focus {
     border-color: var(--primary-blue);
 }
 

@@ -217,8 +217,8 @@ include_once 'includes/header.php';
                         <h3>This is your post</h3>
                         <p class="text-muted">You posted this item on <?php echo format_date($item['created_at']); ?>. You can edit the details, change the status, or delete the post entirely from your dashboard.</p>
                         <div class="prompt-buttons justify-center">
-                            <a href="user/edit-item.php?id=<?php echo $item['id']; ?>" class="btn btn-secondary"><i class="fas fa-edit"></i> Edit This Post</a>
-                            <a href="user/my-items.php" class="btn btn-outline">My Reports</a>
+                            <a href="student/edit-item.php?id=<?php echo $item['id']; ?>" class="btn btn-secondary"><i class="fas fa-edit"></i> Edit This Post</a>
+                            <a href="student/my-items.php" class="btn btn-outline">My Reports</a>
                         </div>
                     </div>
                 <?php else: ?>

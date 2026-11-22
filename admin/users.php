@@ -134,8 +134,8 @@ include_once '../includes/header.php';
             <a href="items.php" class="sidebar-link"><i class="fas fa-boxes"></i> All Items / Reports</a>
             <a href="claims.php" class="sidebar-link"><i class="fas fa-file-signature"></i> Claims Management <?php echo $total_pending_claims > 0 ? "<span class='text-gold'>($total_pending_claims)</span>" : ""; ?></a>
             <a href="users.php" class="sidebar-link active"><i class="fas fa-users-cog"></i> User Accounts</a>
-            <a href="../user/profile.php" class="sidebar-link"><i class="fas fa-user-circle"></i> Profile Settings</a>
-            <a href="../user/add-item.php" class="sidebar-link"><i class="fas fa-plus-circle"></i> Post Admin Notice</a>
+            <a href="../student/profile.php" class="sidebar-link"><i class="fas fa-user-circle"></i> Profile Settings</a>
+            <a href="../student/add-item.php" class="sidebar-link"><i class="fas fa-plus-circle"></i> Post Admin Notice</a>
         </nav>
     </aside>
 
@@ -147,7 +147,12 @@ include_once '../includes/header.php';
                 <h2><i class="fas fa-users-cog text-blue"></i> Registered User Directory</h2>
                 <p>Manage student, staff, and administrator user accounts across the portal.</p>
             </div>
+            <a href="../admin_signup.php" class="btn btn-outline" style="background: #fff;"><i class="fas fa-user-shield"></i> Create Administrator</a>
             <a href="../register.php" class="btn btn-outline" style="background: #fff;"><i class="fas fa-user-plus"></i> Register New User</a>
+            <a href="import_users.php" class="btn btn-primary">
+    <i class="fas fa-file-import"></i>
+    Import Students & Staff
+</a>
         </div>
 
         <?php if (!empty($success_msg)): ?>

@@ -42,16 +42,24 @@ function get_type_badge($item_type) {
 function get_status_badge($status) {
     $status = strtolower($status);
     switch ($status) {
-        case 'Open':
-            return '<span class="status-badge status-active"><i class="fas fa-bullhorn"></i> Open</span>';
+        case 'open':
+            return '<span class="status-badge status-active"><i class="fas fa-bullhorn"></i>Open</span>';
         case 'claimed':
             return '<span class="status-badge status-claimed"><i class="fas fa-check-circle"></i> Claimed</span>';
+        case 'returned':
         case 'recovered':
-            return '<span class="status-badge status-recovered"><i class="fas fa-handshake"></i> Recovered</span>';
+            return '<span class="status-badge status-recovered">
+                <i class="fas fa-handshake"></i> Returned
+            </span>';
+
         case 'archived':
-            return '<span class="status-badge status-archived"><i class="fas fa-archive"></i> Archived</span>';
+            return '<span class="status-badge status-archived">
+                <i class="fas fa-archive"></i> Archived
+            </span>';
         default:
-            return '<span class="status-badge">' . ucfirst($status) . '</span>';
+            return '<span class="status-badge">' .
+                htmlspecialchars(ucfirst($status), ENT_QUOTES, 'UTF-8') .
+                '</span>';
     }
 }
 

@@ -1,10 +1,6 @@
 <?php
 // =================================================================
 // Admin Dashboard (admin/dashboard.php)
-// The central control hub for administrators.
-// Provides system-wide statistics, item moderation, claim verification,
-// user management shortcuts, and real-time logs.
-// =================================================================
 
 // 1. Include dependencies
 require_once '../includes/db.php';
@@ -119,7 +115,7 @@ include_once '../includes/header.php';
     <!-- Admin Sidebar Panel -->
     <aside class="dash-sidebar">
         <div class="sidebar-profile">
-            <img src="<?php echo $base_path; ?>assets/uploads/<?php echo $profile_pic; ?>" alt="Admin Avatar" class="sidebar-avatar" onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'">
+            <img src="<?php echo $base_path; ?>assets/uploads/<?php echo $profile_pic; ?>" alt="Admin Avatar" class="sidebar-avatar" onerror="this.src='../assets/images/magnifying_glass.png'">
             <h4><?php echo htmlspecialchars($admin['name']); ?></h4>
             <p><?php echo htmlspecialchars($admin['email']); ?></p>
             <span class="badge-role mt-1" style="background: #fef3c7; color: #b45309; border: 1px solid #fde68a;"><i class="fas fa-user-shield"></i> Administrator</span>
@@ -127,11 +123,11 @@ include_once '../includes/header.php';
         
         <nav class="sidebar-menu">
             <a href="dashboard.php" class="sidebar-link active"><i class="fas fa-tachometer-alt"></i> Overview Dashboard</a>
-            <a href="items.php" class="sidebar-link"><i class="fas fa-boxes"></i> All Items / Reports</a>
+            <a href="items.php" class="sidebar-link"><i class="fas fa-boxes"></i> All Reports</a>
             <a href="claims.php" class="sidebar-link"><i class="fas fa-file-signature"></i> Claims Management <?php echo $total_pending_claims > 0 ? "<span class='text-gold'>($total_pending_claims)</span>" : ""; ?></a>
             <a href="users.php" class="sidebar-link"><i class="fas fa-users-cog"></i> User Accounts</a>
-            <a href="../user/profile.php" class="sidebar-link"><i class="fas fa-user-circle"></i> Profile Settings</a>
-            <a href="../user/add-item.php" class="sidebar-link"><i class="fas fa-plus-circle"></i> Post Admin Notice</a>
+            <a href="../student/profile.php" class="sidebar-link"><i class="fas fa-user-circle"></i> Profile Settings</a>
+            <a href="../student/add-item.php" class="sidebar-link"><i class="fas fa-plus-circle"></i> Post Admin Notice</a>
         </nav>
     </aside>
 
@@ -180,7 +176,7 @@ include_once '../includes/header.php';
                 <div class="stat-icon bg-light-green text-green"><i class="fas fa-check-circle"></i></div>
                 <div class="stat-info">
                     <h3><?php echo $total_resolved; ?></h3>
-                    <p>Resolved / Claimed Items</p>
+                    <p>Resolved Items</p>
                 </div>
             </div>
             <div class="stat-card">
@@ -253,7 +249,7 @@ include_once '../includes/header.php';
         <!-- System Items Moderation Log Table -->
         <div class="spec-table-card">
             <div class="dash-header" style="border: none; padding-bottom: 0; margin-bottom: 1rem;">
-                <h3><i class="fas fa-list-alt text-blue"></i> Recent Portal Reports (Admin Moderation)</h3>
+                <h3><i class="fas fa-list-alt text-blue"></i> Recent Portal Reports</h3>
                 <a href="items.php" class="btn btn-primary"><i class="fas fa-boxes"></i> View All Items</a>
             </div>
 
@@ -304,7 +300,7 @@ include_once '../includes/header.php';
                                     <td>
                                         <div class="action-buttons-group" style="display: flex; flex-direction: column; gap: 0.3rem; align-items: flex-start">
                                             <a href="<?php echo $base_path; ?>item.php?id=<?php echo $item['id']; ?>" class="btn btn-outline" style="padding: 0.3rem 0.5rem; font-size: 0.8rem;" title="View Public Page"><i class="far fa-eye"></i></a>
-                                            <a href="../user/edit-item.php?id=<?php echo $item['id']; ?>" class="btn btn-primary" style="padding: 0.3rem 0.5rem; font-size: 0.8rem;" title="Edit Report"><i class="far fa-edit"></i></a>
+                                            <a href="../student/edit-item.php?id=<?php echo $item['id']; ?>" class="btn btn-primary" style="padding: 0.3rem 0.5rem; font-size: 0.8rem;" title="Edit Report"><i class="far fa-edit"></i></a>
                                             <form action="dashboard.php" method="POST" onsubmit="return confirm('Are you sure you want to delete this report as administrator?');" style="display: inline;">
                                                 <input type="hidden" name="action_type" value="delete_item">
                                                 <input type="hidden" name="item_id" value="<?php echo $item['id']; ?>">

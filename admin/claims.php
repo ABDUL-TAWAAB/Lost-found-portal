@@ -134,8 +134,8 @@ include_once '../includes/header.php';
             <a href="items.php" class="sidebar-link"><i class="fas fa-boxes"></i> All Items / Reports</a>
             <a href="claims.php" class="sidebar-link active"><i class="fas fa-file-signature"></i> Claims Management <?php echo $total_pending_claims > 0 ? "<span class='text-gold'>($total_pending_claims)</span>" : ""; ?></a>
             <a href="users.php" class="sidebar-link"><i class="fas fa-users-cog"></i> User Accounts</a>
-            <a href="../user/profile.php" class="sidebar-link"><i class="fas fa-user-circle"></i> Profile Settings</a>
-            <a href="../user/add-item.php" class="sidebar-link"><i class="fas fa-plus-circle"></i> Post Admin Notice</a>
+            <a href="../student/profile.php" class="sidebar-link"><i class="fas fa-user-circle"></i> Profile Settings</a>
+            <a href="../student/add-item.php" class="sidebar-link"><i class="fas fa-plus-circle"></i> Post Admin Notice</a>
         </nav>
     </aside>
 
@@ -220,7 +220,7 @@ include_once '../includes/header.php';
                         <div style="display: flex; justify-content: space-between; align-items: center; background: #fff; padding-top: 0.75rem; border-top: 1px solid #e2e8f0; flex-wrap: wrap; gap: 0.75rem;">
                             <div style="display: flex; gap: 0.5rem; align-items: center;">
                                 <a href="../item.php?id=<?php echo $claim['item_id']; ?>" class="btn btn-outline" style="font-size: 0.82rem; padding: 0.4rem 0.8rem;"><i class="far fa-eye"></i> View Item Page</a>
-                                <a href="../user/messages.php?chat_user_id=<?php echo $claim['claimant_id']; ?>&item_id=<?php echo $claim['item_id']; ?>" class="btn btn-outline" style="font-size: 0.82rem; padding: 0.4rem 0.8rem;">
+                                <a href="../student/messages.php?chat_user_id=<?php echo $claim['claimant_id']; ?>&item_id=<?php echo $claim['item_id']; ?>" class="btn btn-outline" style="font-size: 0.82rem; padding: 0.4rem 0.8rem;">
                                     <i class="fas fa-envelope">
                                     </i> Message Claimant</a>
                             </div>

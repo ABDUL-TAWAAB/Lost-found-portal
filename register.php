@@ -1,18 +1,12 @@
 <?php
-// =================================================================
-// User Registration Page (register.php)
-// Allows students and staff to create a portal account. Includes form
-// validation, secure image file upload, and password hashing.
-// =================================================================
-
 // 1. Include dependencies
 require_once 'includes/db.php';
 require_once 'includes/auth.php';
 require_once 'includes/functions.php';
 
-// If already logged in, redirect them directly to dashboard
+// If already logged in, redirect them directly to their role dashboard.
 if (isset($_SESSION['user_id'])) {
-    header("Location: user/dashboard.php");
+    header("Location: " . get_dashboard_url($_SESSION['user_role']));
     exit();
 }
 
@@ -110,7 +104,6 @@ include_once 'includes/header.php';
                 <select id="role" name="role" required>
                     <option value="student" <?php echo (isset($_POST['role']) && $_POST['role'] === 'student') ? 'selected' : ''; ?>>Student</option>
                     <option value="staff" <?php echo (isset($_POST['role']) && $_POST['role'] === 'staff') ? 'selected' : ''; ?>>Staff Member</option>
-                    <option value="admin" <?php echo (isset($_POST['role']) && $_POST['role'] === 'admin') ? 'selected' : ''; ?>>Administrator</option>
                 </select>
             </div>
 
@@ -126,12 +119,18 @@ include_once 'includes/header.php';
 
             <div class="form-group">
                 <label for="password"><i class="fas fa-lock"></i> Password <span class="required">*</span></label>
-                <input type="password" id="password" name="password" placeholder="At least 6 characters" required>
+                <div class="password-box">
+                    <input type="password" id="password" name="password" placeholder="At least 6 characters" required>
+                    <i class="bx bx-eye-slash" id="eye-icon"></i>
+                </div>
             </div>
 
             <div class="form-group">
                 <label for="confirm_password"><i class="fas fa-lock"></i> Confirm Password <span class="required">*</span></label>
-                <input type="password" id="confirm_password" name="confirm_password" placeholder="Re-enter password" required>
+                <div class="password-box">
+                    <input type="password" id="confirm_password" name="confirm_password" placeholder="Re-enter password" required>
+                    <i class="bx bx-eye-slash" id="eye-icon"></i>
+                </div>
             </div>
 
             <div class="form-group span-2">
