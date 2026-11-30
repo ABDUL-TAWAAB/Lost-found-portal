@@ -143,7 +143,7 @@ include_once '../includes/header.php';
     <!-- Claims Panel Workspace -->
     <main class="dash-main">
         <div class="dash-header">
-            <h2>Claims Center</h2>
+            <h3>Claims Center</h3>
         </div>
 
         <!-- Alerts -->

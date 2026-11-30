@@ -181,9 +181,9 @@ include_once '../includes/header.php';
     <main class="dash-main">
         
         <div class="spec-table-card">
-            <div class="dash-header" style="border-bottom: 1px solid var(--light-gray); padding-bottom: 1rem; margin-bottom: 1.5rem;">
-                <h3><i class="fas fa-user-edit text-blue"></i> Profile Settings</h3>
-                <p style="color: var(--medium-gray); font-size: 0.9rem; margin-top: 0.25rem;">View and update your personal information, profile avatar, and account password.</p>
+            <div class="dash-header" style="border-bottom: 1px solid var(--light-gray); padding-bottom: 1rem; width: 100%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+                <h3 style="margin-right: 0.5rem;">Profile Settings</h3>
+                <p style="color: var(--medium-gray); font-size: 0.9rem; margin-top: 0.25rem;">View and update your personal information.</p>
             </div>
 
             <!-- Alerts -->
@@ -270,7 +270,7 @@ include_once '../includes/header.php';
                     <!-- Submit Button -->
                     <div style="display: flex; gap: 1rem; margin-top: 1rem;">
                         <button type="submit" class="btn btn-primary" style="padding: 0.75rem 2rem; display: flex; align-items: center; gap: 0.5rem;">
-                            <i class="fas fa-save"></i> Save Changes
+                             Save Changes
                         </button>
                         <a href="dashboard.php" class="btn btn-outline" style="padding: 0.75rem 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
                             <i class="fas fa-times"></i> Cancel

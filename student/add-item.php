@@ -114,7 +114,7 @@ include_once '../includes/header.php';
     <!-- Form Workspace -->
     <main class="dash-main">
         <div class="dash-header">
-            <h2>Post New Lost or Found Item</h2>
+            <h3>Post New Lost or Found Item</h3>
         </div>
 
         <?php if (!empty($error_msg)): ?>
@@ -141,8 +141,8 @@ include_once '../includes/header.php';
                 <div class="form-group">
                     <label for="item_type">Report Type <span class="required">*</span></label>
                     <select id="item_type" name="item_type" required>
-                        <option value="lost" <?php echo $default_type === 'lost' ? 'selected' : ''; ?>>I Lost This Item</option>
-                        <option value="found" <?php echo $default_type === 'found' ? 'selected' : ''; ?>>I Found This Item</option>
+                        <option value="lost" <?php echo $default_type === 'lost' ? 'selected' : ''; ?>>Lost This Item</option>
+                        <option value="found" <?php echo $default_type === 'found' ? 'selected' : ''; ?>>Found This Item</option>
                     </select>
                 </div>
 
@@ -167,7 +167,7 @@ include_once '../includes/header.php';
                 </div>
 
                 <div class="form-group">
-                    <label for="brand">Brand / Model (Optional)</label>
+                    <label for="brand">Brand (Optional)</label>
                     <input type="text" id="brand" name="brand" placeholder="e.g. Apple" value="<?php echo isset($_POST['brand']) ? htmlspecialchars($_POST['brand']) : ''; ?>">
                 </div>
 

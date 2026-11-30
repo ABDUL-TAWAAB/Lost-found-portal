@@ -255,8 +255,8 @@ include_once '../includes/header.php';
     <!-- Content workspace -->
     <main class="dash-main">
         <div class="dash-header">
-            <h2>My Reported Items</h2>
-            <a href="add-item.php" class="btn btn-primary"><i class="fas fa-plus"></i> Post New Report</a>
+            <h3>Reported Items</h3>
+            <a href="add-item.php" class="btn btn-primary">Add New Report</a>
         </div>
 
         <!-- Alerts -->

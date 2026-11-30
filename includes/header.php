@@ -70,6 +70,7 @@ if ($is_logged_in) {
         rel="stylesheet"
         href="<?php echo $app_base; ?>/assets/css/style.css?v=<?php echo filemtime(__DIR__ . '/../assets/css/style.css'); ?>"
     >
+    <link rel="icon" type="image/png" href="/School-Lost-found-portal/favicon.png">
 </head>
 <body>
     <!-- =====================================================
