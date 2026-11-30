@@ -65,20 +65,18 @@ include_once 'includes/header.php';
                 </a>
             </div>
 
-            <div class="form-group">
-                <a href="admin_login.php"
-                   class="btn btn-primary btn-large btn-full">
-                    <i class="fas fa-user-shield"></i>
-                    Administrator Login
-                </a>
-            </div>
+            <!-- <div class="form-group">
+                <a href="admin_login.php" class="btn btn-primary btn-large btn-full">Administrator Login</a>
+            </div> -->
 
         </div>
 
         <div class="auth-footer">
             <p>
-                Need assistance accessing your account?
-                Please contact the school administrator.
+                Are you an administrator?
+                <a href="admin_login.php" class="text-blue">
+                 Login Here
+                </a>
             </p>
 
             <p>

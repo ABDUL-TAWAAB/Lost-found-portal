@@ -20,7 +20,7 @@ $keyword = trim($_GET['keyword'] ?? '');
 $category_id = isset($_GET['category']) ? (int) $_GET['category'] : 0;
 $status = trim($_GET['status'] ?? '');
 
-$allowed_statuses = ['Open', 'Claimed', 'Returned'];
+$allowed_statuses = get_item_statuses();
 
 if (!in_array($status, $allowed_statuses, true)) {
     $status = '';

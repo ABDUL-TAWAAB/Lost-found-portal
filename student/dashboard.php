@@ -60,7 +60,7 @@ $base_path = "../"; // This page is one directory below the project root.
 include_once '../includes/header.php';
 ?>
 
-<div class="dashboard-layout">
+<div class="dashboard-layout student-page-layout">
     
     <!-- Sidebar Panel -->
     <aside class="dash-sidebar">
@@ -119,13 +119,13 @@ include_once '../includes/header.php';
         <!-- Recent Activity Section -->
         <div class="spec-table-card">
             <div class="dash-header" style="border: none; padding-bottom: 0; margin-bottom: 1rem;">
-                <h3><i class="far fa-clock text-blue"></i> Your Recent Reports</h3>
-                <a href="my-items.php" class="btn btn-outline"><i class="fas fa-list"></i> View All My Items</a>
+                <h3>My Recent Reports</h3>
+                <a href="my-items.php" class="btn btn-outline">View All</a>
             </div>
 
             <?php if (count($my_recent_items) > 0): ?>
-                <div class="table-responsive">
-                    <table class="styled-table">
+                <div class="table-responsive mobile-card-table-wrapper">
+                    <table class="styled-table mobile-card-table">
                         <thead>
                             <tr>
                                 <th>Photo</th>
@@ -140,15 +140,15 @@ include_once '../includes/header.php';
                         <tbody>
                             <?php foreach ($my_recent_items as $item): ?>
                                 <tr>
-                                    <td>
+                                    <td data-label="Photo">
                                         <img src="<?php echo $base_path; ?>assets/uploads/<?php echo $item['image']; ?>" alt="Pic" class="table-thumbnail" onerror="this.src='../assets/uploads/default_item.jpg';">
                                     </td>
-                                    <td><strong><?php echo htmlspecialchars($item['title']); ?></strong></td>
-                                    <td><?php echo get_type_badge($item['item_type']); ?></td>
-                                    <td><?php echo htmlspecialchars($item['category_name']); ?></td>
-                                    <td><?php echo format_date($item['date_lost_found']); ?></td>
-                                    <td><?php echo get_status_badge($item['status']); ?></td>
-                                    <td>
+                                    <td data-label="Title"><strong><?php echo htmlspecialchars($item['title']); ?></strong></td>
+                                    <td data-label="Type"><?php echo get_type_badge($item['item_type']); ?></td>
+                                    <td data-label="Category"><?php echo htmlspecialchars($item['category_name']); ?></td>
+                                    <td data-label="Date Reported"><?php echo format_date($item['date_lost_found']); ?></td>
+                                    <td data-label="Status"><?php echo get_status_badge($item['status']); ?></td>
+                                    <td data-label="Actions">
                                         <div class="action-buttons-group">
                                             <a href="<?php echo $base_path; ?>item.php?id=<?php echo $item['id']; ?>" class="btn btn-outline" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;" title="View public page"><i class="far fa-eye"></i></a>
                                             <a href="edit-item.php?id=<?php echo $item['id']; ?>" class="btn btn-primary" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;" title="Edit report"><i class="far fa-edit"></i></a>

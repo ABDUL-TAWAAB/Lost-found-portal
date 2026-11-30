@@ -13,7 +13,6 @@ require_once __DIR__ . '/session.php';
 /**
  * Authenticate a user according to their role.
  *
- * $role:
  * student = Index number
  * staff   = Staff ID
  * admin   = Administrator ID
@@ -32,7 +31,6 @@ function authenticate_user($conn, $identifier, $password, $role) {
         return "Please enter your login details.";
     }
 
-    // Find account using its identifier and assigned role.
     $query = "
         SELECT
             id,
@@ -69,29 +67,37 @@ function authenticate_user($conn, $identifier, $password, $role) {
 
     mysqli_stmt_close($stmt);
 
-    // Use the same error for unknown accounts and incorrect passwords.
-    if (!$user || !password_verify($password, $user['password'])) {
+    if (!$user) {
         return "Invalid ID or password.";
     }
 
-    // Reject disabled accounts.
     if ($user['account_status'] !== 'active') {
         return "Your account is inactive. Please contact the administrator.";
+    }
+
+    // First-time student/staff accounts must be activated
+    // before they can use the normal login form.
+    if (
+        in_array($role, ['student', 'staff'], true) &&
+        (int)$user['must_change_password'] === 1
+    ) {
+        return "Your account has not been activated. Please use the Activate Account option to create your password.";
+    }
+
+    // Verify the permanent password.
+    if (!password_verify($password, $user['password'])) {
+        return "Invalid ID or password.";
     }
 
     // Prevent session fixation.
     session_regenerate_id(true);
 
-    // Store authenticated user information.
     $_SESSION['user_id'] = (int)$user['id'];
     $_SESSION['user_name'] = $user['full_name'];
     $_SESSION['user_email'] = $user['email'];
     $_SESSION['user_role'] = $user['role'];
     $_SESSION['user_id_card'] = $user['student_staff_id'];
-
-    $_SESSION['must_change_password'] =
-        (int)$user['must_change_password'];
-
+    $_SESSION['must_change_password'] = (int)$user['must_change_password'];
     $_SESSION['last_activity'] = time();
 
     return true;
@@ -99,7 +105,7 @@ function authenticate_user($conn, $identifier, $password, $role) {
 
 
 /**
- * Student login using university index number.
+ * Student login.
  */
 function login_student($conn, $index_number, $password) {
 
@@ -113,7 +119,7 @@ function login_student($conn, $index_number, $password) {
 
 
 /**
- * Staff login using staff ID.
+ * Staff login.
  */
 function login_staff($conn, $staff_id, $password) {
 
@@ -127,7 +133,7 @@ function login_staff($conn, $staff_id, $password) {
 
 
 /**
- * Administrator login using administrator ID.
+ * Administrator login.
  */
 function login_admin($conn, $admin_id, $password) {
 
@@ -141,7 +147,7 @@ function login_admin($conn, $admin_id, $password) {
 
 
 /**
- * Get the correct dashboard based on authenticated role.
+ * Get the correct dashboard based on user role.
  */
 function get_dashboard_url($role) {
 
@@ -163,8 +169,7 @@ function get_dashboard_url($role) {
 
 
 /**
- * Prevent public self-registration.
- * Accounts must be created or imported through authorized processes.
+ * Public registration is disabled.
  */
 function register_user(
     $conn,
@@ -181,8 +186,7 @@ function register_user(
 
 
 /**
- * Backward compatibility for the old login page.
- * General email login is no longer supported.
+ * Old general email login is disabled.
  */
 function login_user($conn, $email, $password) {
 

@@ -4,17 +4,17 @@ require_once 'includes/db.php';
 require_once 'includes/auth.php';
 
 if (isset($_SESSION['user_id'])) {
-
-    if (!empty($_SESSION['must_change_password'])) {
-        header("Location: student/change_password.php");
-        exit();
-    }
-
     header("Location: " . get_dashboard_url($_SESSION['user_role']));
     exit();
 }
 
 $error_msg = "";
+$success_msg = "";
+
+// Display password reset success message.
+if (isset($_GET['reset']) && $_GET['reset'] === 'success') {
+    $success_msg = "Your password has been reset successfully. You can now log in with your new password.";
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
@@ -31,15 +31,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($login_result === true) {
 
-            if (!empty($_SESSION['must_change_password'])) {
-                header("Location: student/change_password.php");
-            } else {
-                header("Location: staff/dashboard.php");
-            }
-
+            header("Location: staff/dashboard.php");
             exit();
 
         } else {
+
             $error_msg = $login_result;
         }
     }
@@ -61,6 +57,13 @@ include_once 'includes/header.php';
                 using your official staff identification number.
             </p>
         </div>
+
+        <?php if (!empty($success_msg)): ?>
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i>
+                <?php echo htmlspecialchars($success_msg); ?>
+            </div>
+        <?php endif; ?>
 
         <?php if (!empty($error_msg)): ?>
             <div class="alert alert-danger">
@@ -116,14 +119,32 @@ include_once 'includes/header.php';
         </form>
 
         <div class="auth-footer">
+
+            <p>
+                First time here?
+                <a href="activate_account.php?role=staff" class="text-blue">
+                    Activate your account
+                </a>
+            </p>
+
+            <p>
+                Forgot your password?
+                <a href="forgot_password.php?role=staff" class="text-blue">
+                    Reset password
+                </a>
+            </p>
+
             <p>
                 Having trouble accessing your account?
                 Contact your school administrator.
             </p>
 
             <p>
-                <a href="index.php" class="text-blue">Back to Home</a>
+                <a href="index.php" class="text-blue">
+                    Back to Home
+                </a>
             </p>
+
         </div>
 
     </div>

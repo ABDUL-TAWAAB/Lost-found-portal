@@ -235,7 +235,7 @@ include_once 'includes/header.php';
                     <!-- Display claims form if item status is active -->
                     <?php if ($item['status'] === 'Open'): ?>
                         <div class="claim-form-wrapper" style="background: #fffbeb; border: 1px solid #fde68a; padding: 1.25rem; border-radius: 10px; margin-bottom: 1.5rem;">
-                            <h3 style="color: #b45309; margin-top: 0; font-size: 1.1rem;"><i class="fas fa-file-signature text-gold"></i> Submit Official Claim Request</h3>
+                            <h3 style="color: #b45309; margin-top: 0; font-size: 1.1rem;"> Submit Claim Request</h3>
                             <p class="text-muted" style="font-size: 0.88rem; line-height: 1.4; margin-bottom: 0.8rem;">
                                 <?php if ($item['item_type'] === 'found'): ?>
                                     Is this your item? Submit an official claim with proof of ownership (e.g. unique marks, wallpaper, contents, or serial number) so the finder can verify and return it.
@@ -249,14 +249,14 @@ include_once 'includes/header.php';
                                 <div class="form-group" style="margin-bottom: 0.8rem;">
                                     <textarea id="claim_message" name="claim_message" rows="3" placeholder="Describe proof or details to verify ownership/recovery..." required style="width: 100%; border: 1px solid #fcd34d; border-radius: 6px; padding: 0.6rem; font-size: 0.9rem;"></textarea>
                                 </div>
-                                <button type="submit" class="btn btn-success btn-full"><i class="fas fa-gavel"></i> Submit Official Claim</button>
+                                <button type="submit" class="btn btn-success btn-full"><i class="fas fa-gavel"></i> Submit Claim</button>
                             </form>
                         </div>
                     <?php endif; ?>
 
                     <!-- Message Sending Form -->
                     <div class="msg-form-wrapper">
-                        <h3><i class="far fa-comments text-blue"></i> Send Direct Message</h3>
+                        <h3>Send Direct Message</h3>
                         <p class="text-muted">Have a quick question about this item? Text the reporter directly. Your chat log will be saved in your Messages center.</p>
                         
                         <form action="item.php?id=<?php echo $item['id']; ?>" method="POST" class="simple-form">

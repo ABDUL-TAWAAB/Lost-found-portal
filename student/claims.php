@@ -49,8 +49,8 @@ if (isset($_GET['action']) && isset($_GET['claim_id'])) {
             mysqli_stmt_execute($up_stmt);
             mysqli_stmt_close($up_stmt);
             
-            // Auto-update item status to 'claimed' to resolve it
-            $update_item = "UPDATE items SET status = 'claimed' WHERE id = ?";
+            // An approved claim moves the item to Claimed until handoff.
+            $update_item = "UPDATE items SET status = 'Claimed' WHERE id = ?";
             $item_stmt = mysqli_prepare($conn, $update_item);
             mysqli_stmt_bind_param($item_stmt, "i", $item_id);
             mysqli_stmt_execute($item_stmt);
@@ -119,7 +119,7 @@ $base_path = "../";
 include_once '../includes/header.php';
 ?>
 
-<div class="dashboard-layout">
+<div class="dashboard-layout student-page-layout">
 
     <!-- Sidebar -->
     <aside class="dash-sidebar">
@@ -161,12 +161,12 @@ include_once '../includes/header.php';
 
         <!-- SECTION A: Claims Received (Claims other users submitted on my found items) -->
         <div class="spec-table-card" style="margin-bottom: 2rem;">
-            <h3><i class="fas fa-file-signature text-green"></i> Claims Received (Verification Requests)</h3>
-            <p class="text-muted" style="font-size: 0.88rem; margin-bottom: 1rem;">These users claim that items you reported finding belong to them. Review their description and details before approving or rejecting.</p>
+            <h3>Verification Requests</h3>
+            <p class="text-muted" style="font-size: 0.88rem; margin-bottom: 1rem;">Review their description and details before approving or rejecting.</p>
 
             <?php if (count($claims_received) > 0): ?>
-                <div class="table-responsive">
-                    <table class="styled-table">
+                <div class="table-responsive mobile-card-table-wrapper">
+                    <table class="styled-table mobile-card-table">
                         <thead>
                             <tr>
                                 <th>Item Photo</th>
@@ -180,25 +180,25 @@ include_once '../includes/header.php';
                         <tbody>
                             <?php foreach ($claims_received as $claim): ?>
                                 <tr>
-                                    <td>
-                                        <img src="<?php echo $base_path; ?>assets/uploads/<?php echo htmlspecialchars($claim['item_pic']); ?>" alt="Item" class="table-thumbnail" onerror="this.src='.../assets/uploads/default_item.jpg';"">
+                                    <td data-label="Item Photo">
+                                        <img src="<?php echo $base_path; ?>assets/uploads/<?php echo htmlspecialchars($claim['item_pic']); ?>" alt="Item" class="table-thumbnail" onerror="this.src='.../assets/uploads/default_item.jpg';">
                                     </td>
 
-                                    <td><strong><?php echo htmlspecialchars($claim['item_title']); ?></strong></td>
-                                    <td>
+                                    <td data-label="Item Name"><strong><?php echo htmlspecialchars($claim['item_title']); ?></strong></td>
+                                    <td data-label="Claimant Details">
                                         <strong><?php echo htmlspecialchars($claim['claimant_name']); ?></strong><br>
                                         <small class="text-muted"><i class="fas fa-envelope"></i> <?php echo htmlspecialchars($claim['claimant_email']); ?></small><br>
                                         <small class="text-muted"><i class="fas fa-phone"></i> <?php echo htmlspecialchars($claim['claimant_phone']); ?></small>
                                     </td>
 
 
-                                    <td>
-                                        <div style="max-width: 300px; font-size: 0.85rem; line-height: 1.4;">
+                                    <td data-label="Claimant Proof">
+                                        <div class="claim-message">
                                             <?php echo nl2br(htmlspecialchars($claim['claim_message'])); ?>
                                         </div>
                                     </td>
-                                    <td><?php echo format_date($claim['created_at']); ?></td>
-                                    <td>
+                                    <td data-label="Submitted Date"><?php echo format_date($claim['created_at']); ?></td>
+                                    <td data-label="Decision">
                                         <?php if ($claim['owner_response'] === 'Pending'): ?>
                                             <div class="action-buttons-group">
                                                 <a href="claims.php?action=approve&claim_id=<?php echo $claim['id']; ?>" class="btn btn-success" style="padding: 0.35rem 0.65rem; font-size: 0.82rem;" 
@@ -232,18 +232,18 @@ include_once '../includes/header.php';
                     </table>
                 </div>
             <?php else: ?>
-                <p class="text-center text-muted" style="padding: 2rem;">No verification claims have been submitted for your found items yet.</p>
+                <p class="text-center text-muted" style="padding: 2rem;">empty.</p>
             <?php endif; ?>
         </div>
 
         <!-- SECTION B: Claims Submitted (My claims on items found by other users) -->
         <div class="spec-table-card">
-            <h3><i class="fas fa-gavel text-blue"></i> Claims Submitted (My Claims)</h3>
-            <p class="text-muted" style="font-size: 0.88rem; margin-bottom: 1rem;">List of items reported found by others that you have claimed as your own property.</p>
+            <h3>My Claims</h3>
+            <p class="text-muted" style="font-size: 0.88rem; margin-bottom: 1rem;">my properties claimed.</p>
 
             <?php if (count($claims_submitted) > 0): ?>
-                <div class="table-responsive">
-                    <table class="styled-table">
+                <div class="table-responsive mobile-card-table-wrapper">
+                    <table class="styled-table mobile-card-table">
                         <thead>
                             <tr>
                                 <th>Item Photo</th>
@@ -257,22 +257,22 @@ include_once '../includes/header.php';
                         <tbody>
                             <?php foreach ($claims_submitted as $claim): ?>
                                 <tr>
-                                    <td>
+                                    <td data-label="Item Photo">
                                         <img src="<?php echo $base_path; ?>assets/uploads/<?php echo $claim['item_pic']; ?>" alt="Item" class="table-thumbnail" onerror="this.src='./assets/uploads/default_item.jpg';">
                                     </td>
-                                    <td>
+                                    <td data-label="Item Name">
                                         <a href="<?php echo $base_path; ?>item.php?id=<?php echo $claim['item_id']; ?>" class="text-underline text-blue" style="font-weight: 600;">
                                             <?php echo htmlspecialchars($claim['item_title']); ?>
                                         </a>
                                     </td>
-                                    <td><?php echo htmlspecialchars($claim['finder_name']); ?></td>
-                                    <td>
-                                        <div style="max-width: 300px; font-size: 0.85rem; line-height: 1.4;">
+                                    <td data-label="Finder Name"><?php echo htmlspecialchars($claim['finder_name']); ?></td>
+                                    <td data-label="My Claim Message">
+                                        <div class="claim-message">
                                             <?php echo nl2br(htmlspecialchars($claim['claim_message'])); ?>
                                         </div>
                                     </td>
-                                    <td><?php echo format_date($claim['created_at']); ?></td>
-                                    <td>
+                                    <td data-label="Submitted Date"><?php echo format_date($claim['created_at']); ?></td>
+                                    <td data-label="Response Status">
                                         <?php 
                                         if ($claim['owner_response'] === 'Pending') {
                                             echo "<span class='text-gold' style='font-weight:600;'>
@@ -300,7 +300,7 @@ include_once '../includes/header.php';
                     </table>
                 </div>
             <?php else: ?>
-                <p class="text-center text-muted" style="padding: 2rem;">You have not made any claims on found items yet.</p>
+                <p class="text-center text-muted" style="padding: 2rem;">empty.</p>
             <?php endif; ?>
         </div>
 

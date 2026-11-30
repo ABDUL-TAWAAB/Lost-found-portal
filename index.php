@@ -18,8 +18,8 @@ include_once 'includes/header.php';
 $total_lost = get_count($conn, "SELECT COUNT(*) FROM items WHERE item_type = 'lost' AND status = 'Open'");
 // Count total active found items
 $total_found = get_count($conn, "SELECT COUNT(*) FROM items WHERE item_type = 'found' AND status = 'Open'");
-// Count total recovered items (claimed/recovered)
-$total_recovered = get_count($conn, "SELECT COUNT(*) FROM items WHERE status = 'recovered' OR status = 'claimed'");
+// Count items that have been returned to their owners
+$total_returned = get_count($conn, "SELECT COUNT(*) FROM items WHERE status = 'Returned'");
 
 // 4. Fetch the 4 most recent active items to show in cards
 $recent_items_query = "SELECT i.*, c.category_name 
@@ -65,7 +65,7 @@ $recent_result = mysqli_query($conn, $recent_items_query);
     <div class="stat-card">
         <div class="stat-icon bg-light-gold text-gold"><i class="fas fa-smile"></i></div>
         <div class="stat-info">
-            <h3><?php echo $total_recovered; ?></h3>
+            <h3><?php echo $total_returned; ?></h3>
             <p>Items Reunited</p>
         </div>
     </div>

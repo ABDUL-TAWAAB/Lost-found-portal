@@ -144,14 +144,14 @@ include_once '../includes/header.php';
         
         <div class="dash-header" style="margin-bottom: 1rem;">
             <div>
-                <h2><i class="fas fa-users-cog text-blue"></i> Registered User Directory</h2>
+                <h2>Registered User Directory</h2>
                 <p>Manage student, staff, and administrator user accounts across the portal.</p>
             </div>
-            <a href="../admin_signup.php" class="btn btn-outline" style="background: #fff;"><i class="fas fa-user-shield"></i> Create Administrator</a>
-            <a href="../register.php" class="btn btn-outline" style="background: #fff;"><i class="fas fa-user-plus"></i> Register New User</a>
+            <a href="../admin_signup.php" class="btn btn-outline" style="background: #fff;"><i class="fas fa-user-shield"></i> Create Admin</a>
+            <a href="../register.php" class="btn btn-outline" style="background: #fff;"><i class="fas fa-user-plus"></i>New User</a>
             <a href="import_users.php" class="btn btn-primary">
     <i class="fas fa-file-import"></i>
-    Import Students & Staff
+    Import users
 </a>
         </div>
 

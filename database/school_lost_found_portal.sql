@@ -1,21 +1,9 @@
--- =================================================================
--- School Lost & Found Portal - Database Schema Script
--- Designed for beginners / intermediate university students
--- Suitable for importing into phpMyAdmin / MySQL (XAMPP)
--- =================================================================
-
--- 1. Create and select the database
-CREATE DATABASE IF NOT EXISTS `school_lost_found_portal`;
-USE `school_lost_found_portal`;
-
-CREATE TABLE users (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    full_name VARCHAR(100) NOT NULL,-- phpMyAdmin SQL Dump
+-- phpMyAdmin SQL Dump
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 14, 2026 at 01:37 AM
+-- Generation Time: Nov 23, 2026 at 11:07 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -33,9 +21,30 @@ SET time_zone = "+00:00";
 -- Database: `school_lost_found_portal`
 --
 
--- 1. Create and select the database
-CREATE DATABASE IF NOT EXISTS `school_lost_found_portal`;
-USE `school_lost_found_portal`;
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `auth_otps`
+--
+
+CREATE TABLE `auth_otps` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `otp_hash` varchar(255) NOT NULL,
+  `purpose` varchar(30) NOT NULL DEFAULT 'login',
+  `attempts` tinyint(3) UNSIGNED NOT NULL DEFAULT 0,
+  `expires_at` datetime NOT NULL,
+  `used_at` datetime DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `auth_otps`
+--
+
+INSERT INTO `auth_otps` (`id`, `user_id`, `otp_hash`, `purpose`, `attempts`, `expires_at`, `used_at`, `created_at`) VALUES
+(6, 29, '$2y$10$tnWXvJkF2.UEw3Q7gLxLWuk/M1vt4dAjqytqycNdusXsHxsvo8aKC', 'activation', 0, '2026-11-23 22:28:28', '2026-11-23 21:23:53', '2026-11-23 21:23:28'),
+(7, 29, '$2y$10$o6NU.q42LEZzVs68fBtp1ugQd5GTWd6yW23Sul23W78YXstPOxBiG', 'password_reset', 1, '2026-11-23 22:49:08', '2026-11-23 21:45:00', '2026-11-23 21:44:08');
 
 -- --------------------------------------------------------
 
@@ -146,11 +155,36 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `full_name`, `student_staff_id`, `email`, `phone`, `password`, `role`, `profile_picture`, `created_at`, `updated_at`, `must_change_password`, `account_status`) VALUES
-(4, 'Admin', 'STF-93', 'admin123@gmail.com', '0531691093', '$2y$10$KmJ/c9MX9jbz4NeD5U2XROltxPaUCvghvreSdV0i8vGqf2kn6NbUu', '', 'default_avatar.png', '2026-11-07 18:28:25', '2026-11-07 18:28:25', 0, 'active');
+(8, 'Abraham Mensah', 'Admin2026', 'abrahamadmin2026@gmail.com', '0501051181', '$2y$10$pkux9U4ZqnPdrKdmNgX3XeKg8MiRMUVtST9dafqBedFmEdxZbxdAO', 'admin', 'default_profile.jpg', '2026-11-21 16:23:34', '2026-11-21 16:23:34', 0, 'active'),
+(9, 'Kwame Mensah', '5000000001', 'student01@example.com', '0000000000', '$2y$10$Z.jTP0fFtPvsSrjjfZFkNeTrbTxd0U7XMGtiD/XAwJu7213av8uL6', 'student', 'default.png', '2026-11-21 17:43:35', '2026-11-21 17:45:25', 0, 'active'),
+(10, 'Ama Serwaa Boateng', '5000000002', 'student02@example.com', '0000000000', '$2y$10$lnt.wcLn08f3zJNQ6kEuN.z.ergppZJhpkdz1mfHvbnp4AcLUJpqq', 'student', 'default.png', '2026-11-21 17:43:35', '2026-11-21 17:43:35', 1, 'active'),
+(11, 'Kofi Asare', '5000000003', 'student03@example.com', '0000000000', '$2y$10$aYnpRKnRMKQ1uk8VuxTbNeY2rPUx6XmibfDnujHENbKDq4icS7Lh2', 'student', 'default.png', '2026-11-21 17:43:35', '2026-11-21 17:43:35', 1, 'active'),
+(12, 'Abena Osei', '5000000004', 'student04@example.com', '0000000000', '$2y$10$Vcml/RhSPxmyiAmHNbx6JOf7aJh3uLWRAUebx0XA9syShwZK9BYLu', 'student', 'default.png', '2026-11-21 17:43:35', '2026-11-21 17:43:35', 1, 'active'),
+(13, 'Yaw Opoku', '5000000005', 'student05@example.com', '0000000000', '$2y$10$toPMAzzQg8OAc4Ktnv.SyeTXMWnvsOJnQTdRkFBDrW2ThKSFWOQSu', 'student', 'default.png', '2026-11-21 17:43:36', '2026-11-21 17:43:36', 1, 'active'),
+(14, 'Akosua Nyarko', '5000000006', 'student06@example.com', '0000000000', '$2y$10$sQ2acgD79g0b6ySOU8bXw.aTeIjnPkJFAqvUXSX8fS8MvlxfoxqlG', 'student', 'default.png', '2026-11-21 17:43:36', '2026-11-21 17:43:36', 1, 'active'),
+(15, 'Kojo Appiah', '5000000007', 'student07@example.com', '0000000000', '$2y$10$1XQeoNG1i1x8OiXxcGWn9ezYqLgyJEc90jqaB4Kkkkj/NX.tBSFlG', 'student', 'default.png', '2026-11-21 17:43:36', '2026-11-21 17:43:36', 1, 'active'),
+(16, 'Esi Agyeman', '5000000008', 'student08@example.com', '0000000000', '$2y$10$cBRlm5UqAFaknBxQcwLK2.jVzgg5ZVx7JcYtm4OZzCfZr6D3KfgLa', 'student', 'default.png', '2026-11-21 17:43:36', '2026-11-21 17:43:36', 1, 'active'),
+(17, 'Nana Ama Kwarteng', '5000000009', 'student09@example.com', '0000000000', '$2y$10$4XZMAsKikV0xMyCbFTQipu0IcudNsDFvrhmEY1r7BMWzxTBVtRItu', 'student', 'default.png', '2026-11-21 17:43:36', '2026-11-21 17:43:36', 1, 'active'),
+(18, 'Kwabena Owusu', '5000000010', 'student10@example.com', '0000000000', '$2y$10$1KMhfY9Zx7FUyUDBkTUlRe8wotIe.1ZldcNfX/ddbN4KkdZn.osYG', 'student', 'default.png', '2026-11-21 17:43:36', '2026-11-21 17:43:36', 1, 'active'),
+(24, 'Dr. Kofi Antwi', 'STF0001', 'staff01@example.com', '0000000000', '$2y$10$us66aoFTfg1ynic.RTVGke/P3cIlJvSi6trS8CD5werL9fQdVOhEK', 'staff', 'default.png', '2026-11-22 17:32:06', '2026-11-22 17:32:06', 1, 'active'),
+(25, 'Mrs. Akua Frimpong', 'STF0002', 'staff02@example.com', '0000000000', '$2y$10$QpDbTNgVTe99AiZSUgn4Ce/CZARwsKMMxRSRSEStrDNAG3WMIC9CK', 'staff', 'default.png', '2026-11-22 17:32:06', '2026-11-22 17:32:06', 1, 'active'),
+(26, 'Mr. Daniel Tetteh', 'STF0003', 'staff03@example.com', '0000000000', '$2y$10$Gvai9QU/PJkCtZzCy5bGY.yTAs9e40hm8qbwYoJkBJMWkfpdgijjm', 'staff', 'default.png', '2026-11-22 17:32:07', '2026-11-22 17:32:07', 1, 'active'),
+(27, 'Ms. Adwoa Sarpong', 'STF0004', 'staff04@example.com', '0000000000', '$2y$10$mbG7DTCu5R9p28zrthVN6.RNFA5Bm9C4b/gFJLxI0/agB05rHavpe', 'staff', 'default.png', '2026-11-22 17:32:07', '2026-11-22 17:32:07', 1, 'active'),
+(28, 'Mr. Kwesi Baah', 'STF0005', 'staff05@example.com', '0000000000', '$2y$10$yS1IZpk.3Uyc1gMbcQ44MuyDQsN4VyQkQGBKG34t2qBsHF09SHdV6', 'staff', 'default.png', '2026-11-22 17:32:07', '2026-11-22 17:32:07', 1, 'active'),
+(29, 'Abdul Tawaab', '5240101245', 'abdultawaab93@gmail.com', '0531691093', '$2y$10$2hxd.ddOPlN4ON7dXJIQ7evsTQLX0hwl7EAJiZ1R9ZSoUeFJpv752', 'student', 'default.png', '2026-11-23 21:08:57', '2026-11-23 21:45:28', 0, 'active');
 
 --
 -- Indexes for dumped tables
 --
+
+--
+-- Indexes for table `auth_otps`
+--
+ALTER TABLE `auth_otps`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_user_id` (`user_id`),
+  ADD KEY `idx_expiry` (`expires_at`),
+  ADD KEY `idx_user_created` (`user_id`,`created_at`);
 
 --
 -- Indexes for table `categories`
@@ -201,6 +235,12 @@ ALTER TABLE `users`
 --
 
 --
+-- AUTO_INCREMENT for table `auth_otps`
+--
+ALTER TABLE `auth_otps`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+--
 -- AUTO_INCREMENT for table `categories`
 --
 ALTER TABLE `categories`
@@ -228,7 +268,7 @@ ALTER TABLE `messages`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
 
 --
 -- Constraints for dumped tables
@@ -260,109 +300,3 @@ COMMIT;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
-
-    student_staff_id VARCHAR(30) UNIQUE,
-    email VARCHAR(100) NOT NULL UNIQUE,
-    phone VARCHAR(20) NOT NULL,
-    password VARCHAR(255) NOT NULL,
-    role ENUM('admin','user') NOT NULL DEFAULT 'user',
-    profile_picture VARCHAR(255) DEFAULT 'default.png',
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        ON UPDATE CURRENT_TIMESTAMP
-);
-
-INSERT INTO users
-(full_name, student_staff_id, email, phone, password, role)VALUES
-('System Administrator','ADMIN001','admin@school.com','0240000000', '$2y$10$examplehash','admin'),
-('Abdul Rahman','ITE22001','abdul@example.com','0241111111','$2y$10$examplehash','user'),
-('Mary Mensah','ITE22002','mary@example.com','0242222222', '$2y$10$examplehash','user');
-
-
-CREATE TABLE categories (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    category_name VARCHAR(100) NOT NULL UNIQUE,
-    description TEXT,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
-INSERT INTO categories
-(category_name, description)VALUES
-('Phone','Mobile phones'),
-('Laptop','Laptop computers'),
-('Wallet','Wallets'),
-('Keys','House and vehicle keys'),
-('Bag','School bags'),
-('Books','Books and notebooks'),
-('ID Card','Student or staff IDs'),
-('Electronics','Electronic devices'),
-('Clothing','Clothing and accessories'),
-('Others','Miscellaneous items');
-
-CREATE TABLE items (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    user_id INT NOT NULL,
-    category_id INT NOT NULL,
-    title VARCHAR(150) NOT NULL,
-    description TEXT NOT NULL,
-    item_type ENUM('Lost','Found') NOT NULL,
-    color VARCHAR(50),
-    brand VARCHAR(100),
-    location VARCHAR(150) NOT NULL,
-    date_lost_found DATE NOT NULL,
-    image VARCHAR(255) DEFAULT 'default-item.png',
-    status ENUM('Open','Claimed','Returned') DEFAULT 'Open',
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    CONSTRAINT fk_items_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
-    CONSTRAINT fk_items_category FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE RESTRICT
-);
-
-
-INSERT INTO items
-(user_id, category_id, title, description, item_type, color, brand, location, date_lost_found, image) VALUES
-(2,1,'Black Samsung Phone','Lost Samsung Galaxy A34','Lost','Black','Samsung','ICT Block','2026-07-10','phone1.jpg'),
-(3,4,'Car Keys','Found car keys near the library','Found','Silver','Toyota','University Library','2026-07-15','keys.jpg');
-
-
-CREATE TABLE messages (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    sender_id INT NOT NULL,
-    receiver_id INT NOT NULL,
-    item_id INT NOT NULL,
-    message TEXT NOT NULL,
-    is_read BOOLEAN DEFAULT FALSE,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT fk_sender FOREIGN KEY(sender_id) REFERENCES users(id) ON DELETE CASCADE,
-    CONSTRAINT fk_receiver FOREIGN KEY(receiver_id) REFERENCES users(id) ON DELETE CASCADE,
-    CONSTRAINT fk_message_item FOREIGN KEY(item_id) REFERENCES items(id) ON DELETE CASCADE
-);
-
-INSERT INTO messages (sender_id, receiver_id, item_id, message)VALUES
-(3,2,1,'I think I found your phone. Can you describe the lock screen?'),
-(2,3,2,'Those keys belong to me. They have a blue key holder.');
-
-CREATE TABLE claims (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    item_id INT NOT NULL,
-    claimant_id INT NOT NULL,
-    claim_message TEXT NOT NULL,
-    owner_response ENUM('Pending','Approved','Rejected') DEFAULT 'Pending',
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT fk_claim_item FOREIGN KEY(item_id) REFERENCES items(id) ON DELETE CASCADE,
-    CONSTRAINT fk_claim_user FOREIGN KEY(claimant_id) REFERENCES users(id) ON DELETE CASCADE
-);
-
-INSERT INTO claims (item_id, claimant_id, claim_message)VALUES
-(2,2,'These are my car keys. The key holder is blue with a small Ghana flag attached.');
-
-
-
-CREATE INDEX idx_items_type ON items(item_type);
-CREATE INDEX idx_items_status ON items(status);
-CREATE INDEX idx_items_location ON items(location);
-CREATE INDEX idx_items_category ON items(category_id);
-CREATE INDEX idx_items_user ON items(user_id);
-CREATE INDEX idx_messages_sender ON messages(sender_id);
-CREATE INDEX idx_messages_receiver ON messages(receiver_id);
-CREATE INDEX idx_claims_item ON claims(item_id);

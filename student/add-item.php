@@ -90,7 +90,7 @@ $base_path = "../";
 include_once '../includes/header.php';
 ?>
 
-<div class="dashboard-layout">
+<div class="dashboard-layout student-page-layout">
     
     <!-- Sidebar -->
     <aside class="dash-sidebar">

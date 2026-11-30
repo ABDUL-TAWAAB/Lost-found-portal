@@ -1,5 +1,6 @@
 {
     "require": {
-        "phpoffice/phpspreadsheet": "^5.11"
+        "phpoffice/phpspreadsheet": "^5.11",
+        "phpmailer/phpmailer": "^7.2"
     }
 }

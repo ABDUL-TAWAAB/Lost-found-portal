@@ -5,17 +5,17 @@ require_once 'includes/auth.php';
 require_once 'includes/functions.php';
 
 if (isset($_SESSION['user_id'])) {
-
-    if (!empty($_SESSION['must_change_password'])) {
-        header("Location: student/change_password.php");
-        exit();
-    }
-
     header("Location: " . get_dashboard_url($_SESSION['user_role']));
     exit();
 }
 
 $error_msg = "";
+$success_msg = "";
+
+// Display password reset success message.
+if (isset($_GET['reset']) && $_GET['reset'] === 'success') {
+    $success_msg = "Your password has been reset successfully. You can now log in with your new password.";
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
@@ -23,7 +23,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = $_POST['password'] ?? '';
 
     if ($index_number === '' || $password === '') {
+
         $error_msg = "Please enter your index number and password.";
+
     } else {
 
         $login_result = login_student(
@@ -34,15 +36,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($login_result === true) {
 
-            if (!empty($_SESSION['must_change_password'])) {
-                header("Location: student/change_password.php");
-            } else {
-                header("Location: student/dashboard.php");
-            }
-
+            header("Location: student/dashboard.php");
             exit();
 
         } else {
+
             $error_msg = $login_result;
         }
     }
@@ -53,14 +51,24 @@ include_once 'includes/header.php';
 ?>
 
 <div class="auth-wrapper">
+
     <div class="auth-card">
+
         <div class="auth-header">
             <h2>Student Login</h2>
+
             <p>
                 Welcome to the University Lost & Found Portal.
                 Login using your university index number.
             </p>
         </div>
+
+        <?php if (!empty($success_msg)): ?>
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i>
+                <?php echo htmlspecialchars($success_msg); ?>
+            </div>
+        <?php endif; ?>
 
         <?php if (!empty($error_msg)): ?>
             <div class="alert alert-danger">
@@ -82,7 +90,7 @@ include_once 'includes/header.php';
                     type="text"
                     id="index_number"
                     name="index_number"
-                    placeholder="e.g. ITE22001"
+                    placeholder="Enter your index number"
                     required
                     autocomplete="username"
                     value="<?php echo htmlspecialchars($_POST['index_number'] ?? ''); ?>"
@@ -122,6 +130,21 @@ include_once 'includes/header.php';
         </form>
 
         <div class="auth-footer">
+
+            <p>
+                First time here?
+                <a href="activate_account.php?role=student" class="text-blue">
+                    Activate your account
+                </a>
+            </p>
+
+            <p>
+                Forgot your password?
+                <a href="forgot_password.php?role=student" class="text-blue">
+                    Reset password
+                </a>
+            </p>
+
             <p>
                 Having trouble accessing your account?
                 Contact your school administrator.
@@ -132,6 +155,7 @@ include_once 'includes/header.php';
                     Back to Home
                 </a>
             </p>
+
         </div>
 
     </div>

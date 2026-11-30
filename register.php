@@ -4,6 +4,7 @@ require_once 'includes/db.php';
 require_once 'includes/auth.php';
 require_once 'includes/functions.php';
 
+check_admin();
 // If already logged in, redirect them directly to their role dashboard.
 if (isset($_SESSION['user_id'])) {
     header("Location: " . get_dashboard_url($_SESSION['user_role']));

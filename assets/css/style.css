@@ -123,6 +123,10 @@ a {
     color: var(--primary-blue);
 }
 
+.mobile-sidebar-link {
+    display: none;
+}
+
 .nav-toggle {
     display: none;
 }
@@ -445,16 +449,10 @@ a {
     border: 1px solid #d1fae5;
 }
 
-.status-recovered {
+.status-returned {
     background-color: #eff6ff;
     color: var(--primary-blue);
     border: 1px solid #dbeafe;
-}
-
-.status-archived {
-    background-color: #f3f4f6;
-    color: #4b5563;
-    border: 1px solid #e5e7eb;
 }
 
 .view-all-center {
@@ -985,6 +983,12 @@ a {
     overflow-x: auto;
 }
 
+.claim-message {
+    max-width: 300px;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
 .styled-table {
     width: 100%;
     border-collapse: collapse;
@@ -1130,6 +1134,9 @@ a {
     .dashboard-layout {
         grid-template-columns: 1fr;
     }
+    .student-page-layout .dash-sidebar {
+        display: none;
+    }
     .item-detail-grid {
         grid-template-columns: 1fr;
     }
@@ -1148,7 +1155,28 @@ a {
         grid-template-columns: 1fr;
     }
     .nav-toggle-label {
-    display: flex;
+        display: flex;
+    }
+    .nav-menu {
+        display: none;
+    }
+    .nav-menu .mobile-sidebar-link {
+        display: none;
+    }
+    .nav-menu.active {
+        width: 100%;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        background-color: var(--white);
+        padding: 1rem 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+    }
+    .nav-menu .mobile-sidebar-link {
+        display: flex;
     }
 }
 
@@ -1169,23 +1197,62 @@ a {
     .filter-row {
         grid-template-columns: 1fr;
     }
-    .nav-menu{
+    .mobile-card-table-wrapper {
+        width: 100%;
+        min-width: 0;
+        overflow-x: visible;
+    }
+    .mobile-card-table {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        border: 0;
+        background: transparent;
+        overflow: visible;
+    }
+    .mobile-card-table thead {
         display: none;
     }
-    .nav-menu.active{
-    width: 100%;
-    position: absolute;
-    top: 70px;
-    left: 0;
-    background-color: var(--white);
-    padding: 1rem 0;
-    padding:20px 20px;
-    display: block;
-    flex-direction: column;
-    align-items: center;
+    .mobile-card-table tbody {
+        display: block;
+        width: 100%;
     }
-    .nav-toggle-label {
-    display: flex;
+    .mobile-card-table tbody tr {
+        display: block;
+        margin-bottom: 0.85rem;
+        overflow: hidden;
+        border: 1px solid var(--border-gray);
+        border-radius: 8px;
+        background-color: var(--white);
+    }
+    .mobile-card-table tbody tr:hover {
+        background-color: var(--white);
+    }
+    .mobile-card-table tbody td {
+        display: grid;
+        grid-template-columns: minmax(4.5rem, 30%) minmax(0, 1fr);
+        align-items: center;
+        gap: 0.65rem;
+        min-width: 0;
+        padding: 0.7rem;
+        overflow-wrap: anywhere;
+        text-align: left;
+    }
+    .mobile-card-table tbody td::before {
+        content: attr(data-label);
+        color: #4b5563;
+        font-weight: 600;
+    }
+    .mobile-card-table tbody td:last-child {
+        border-bottom: 0;
+    }
+    .mobile-card-table .action-buttons-group {
+        flex-wrap: wrap;
+    }
+    .mobile-card-table .claim-message {
+        max-width: 100%;
+        min-width: 0;
     }
     .nav-toggle-label i{
         cursor: pointer;

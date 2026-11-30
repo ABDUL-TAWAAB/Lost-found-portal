@@ -428,9 +428,9 @@ include_once '../includes/header.php';
 
             <?php if (count($recent_items) > 0): ?>
 
-                <div class="table-responsive">
+                <div class="table-responsive mobile-card-table-wrapper">
 
-                    <table class="styled-table">
+                    <table class="styled-table mobile-card-table">
 
                         <thead>
 
@@ -452,7 +452,7 @@ include_once '../includes/header.php';
 
                                 <tr>
 
-                                    <td>
+                                    <td data-label="Photo">
 
                                         <img
                                             src="<?php echo $base_path; ?>assets/uploads/<?php echo htmlspecialchars($item['image'] ?? 'default-item.png', ENT_QUOTES, 'UTF-8'); ?>"
@@ -463,29 +463,29 @@ include_once '../includes/header.php';
 
                                     </td>
 
-                                    <td>
+                                    <td data-label="Item">
                                         <strong>
                                             <?php echo htmlspecialchars($item['title'], ENT_QUOTES, 'UTF-8'); ?>
                                         </strong>
                                     </td>
 
-                                    <td>
+                                    <td data-label="Category">
                                         <?php echo htmlspecialchars($item['category_name'], ENT_QUOTES, 'UTF-8'); ?>
                                     </td>
 
-                                    <td>
+                                    <td data-label="Reported By">
                                         <?php echo htmlspecialchars($item['reporter_name'], ENT_QUOTES, 'UTF-8'); ?>
                                     </td>
 
-                                    <td>
+                                    <td data-label="Date Found">
                                         <?php echo format_date($item['date_lost_found']); ?>
                                     </td>
 
-                                    <td>
+                                    <td data-label="Status">
                                         <?php echo get_status_badge($item['status']); ?>
                                     </td>
 
-                                    <td>
+                                    <td data-label="Action">
 
                                         <a
                                             href="<?php echo $base_path; ?>item.php?id=<?php echo (int)$item['id']; ?>"
@@ -556,9 +556,9 @@ include_once '../includes/header.php';
 
             <?php if (count($recent_claims) > 0): ?>
 
-                <div class="table-responsive">
+                <div class="table-responsive mobile-card-table-wrapper">
 
-                    <table class="styled-table">
+                    <table class="styled-table mobile-card-table">
 
                         <thead>
 
@@ -579,17 +579,17 @@ include_once '../includes/header.php';
 
                                 <tr>
 
-                                    <td>
+                                    <td data-label="Claimant">
                                         <strong>
                                             <?php echo htmlspecialchars($claim['claimant_name'], ENT_QUOTES, 'UTF-8'); ?>
                                         </strong>
                                     </td>
 
-                                    <td>
+                                    <td data-label="Item">
                                         <?php echo htmlspecialchars($claim['item_title'], ENT_QUOTES, 'UTF-8'); ?>
                                     </td>
 
-                                    <td>
+                                    <td data-label="Claim Message">
                                         <?php
                                         $message = $claim['claim_message'];
 
@@ -601,11 +601,11 @@ include_once '../includes/header.php';
                                         ?>
                                     </td>
 
-                                    <td>
+                                    <td data-label="Date Submitted">
                                         <?php echo format_date($claim['created_at']); ?>
                                     </td>
 
-                                    <td>
+                                    <td data-label="Response">
 
                                         <?php
                                         $response = $claim['owner_response'];
@@ -621,7 +621,7 @@ include_once '../includes/header.php';
 
                                     </td>
 
-                                    <td>
+                                    <td data-label="Action">
 
                                         <a
                                             href="<?php echo $base_path; ?>item.php?id=<?php echo (int)$claim['item_id']; ?>"

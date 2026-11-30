@@ -52,124 +52,83 @@ if ($is_logged_in) {
     <!-- Basic Icons -->
     <link
         href="https://cdn.boxicons.com/3.0.8/fonts/basic/boxicons.min.css"
-        rel="stylesheet"
-    >
-
+        rel="stylesheet">
     <!-- Filled Icons -->
-    <link
-        href="https://cdn.boxicons.com/3.0.8/fonts/filled/boxicons-filled.min.css"
-        rel="stylesheet"
-    >
+    <link href="https://cdn.boxicons.com/3.0.8/fonts/filled/boxicons-filled.min.css" rel="stylesheet" >
 
     <!-- Brand Icons -->
     <link
-        href="https://cdn.boxicons.com/3.0.8/fonts/brands/boxicons-brands.min.css"
-        rel="stylesheet"
-    >
-
+        href="https://cdn.boxicons.com/3.0.8/fonts/brands/boxicons-brands.min.css" rel="stylesheet">
     <!-- Google Fonts -->
-    <link
-        rel="preconnect"
-        href="https://fonts.googleapis.com"
-    >
-
-    <link
-        rel="preconnect"
-        href="https://fonts.gstatic.com"
-        crossorigin
-    >
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet"
-    >
-
+    <link rel="preconnect" href="https://fonts.googleapis.com" >
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin >
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" >
     <!-- Font Awesome -->
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    >
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" >
     <!-- Custom CSS -->
     <link
         rel="stylesheet"
-        href="<?php echo $app_base; ?>/assets/css/style.css"
+        href="<?php echo $app_base; ?>/assets/css/style.css?v=<?php echo filemtime(__DIR__ . '/../assets/css/style.css'); ?>"
     >
-
 </head>
-
 <body>
-
     <!-- =====================================================
          MAIN NAVIGATION
     ====================================================== -->
-
     <header class="main-navbar">
-
         <div class="nav-container">
-
             <!-- Brand Logo -->
-
-            <a
-                href="<?php echo $app_base; ?>/index.php"
-                class="nav-logo"
-            >
-
+            <a href="<?php echo $app_base; ?>/index.php" class="nav-logo">
                 <i class="fas fa-search-location text-green"></i>
-
-                <span>
-                    Lost<span class="text-blue">&</span>Found
-                </span>
-
+                <span>Lost<span class="text-blue">&</span>Found</span>
             </a>
-
-
             <!-- Mobile Toggle -->
-
-            <label
-                for="nav-toggle"
-                class="nav-toggle-label"
-            >
-
+            <label for="nav-toggle" class="nav-toggle-label" >
                 <i class="bx bx-bell"></i>
-
-                <i
-                    id="hamburger"
-                    class="bx bx-menu-right"
-                ></i>
-
+                <i id="hamburger" class="bx bx-menu-right" ></i>
             </label>
-
-
             <!-- Navigation Links -->
-
             <nav class="nav-menu">
-
-                <a
-                    href="<?php echo $app_base; ?>/index.php"
-                    class="nav-link"
-                >
+                <a href="<?php echo $app_base; ?>/index.php" class="nav-link" >
                     Home
                 </a>
-
-
-                <a
-                    href="<?php echo $app_base; ?>/search.php"
-                    class="nav-link"
-                >
+                <a href="<?php echo $app_base; ?>/search.php"
+                    class="nav-link" >
                     Browse Items
                 </a>
-
-
-                <?php if ($is_logged_in): ?>
-
-
+                <?php if ($is_logged_in && $user_role === 'student'): ?>
+                    <a href="<?php echo $dashboard_link; ?>" class="nav-link nav-highlight">
+                        <i class="fas fa-th-large"></i>
+                        Dashboard
+                    </a>
+                    <a href="<?php echo $app_base; ?>/student/profile.php" class="nav-link mobile-sidebar-link">
+                        <i class="fas fa-user-circle"></i>
+                        Profile Settings
+                    </a>
+                    <a href="<?php echo $app_base; ?>/student/my-items.php" class="nav-link mobile-sidebar-link">
+                        <i class="fas fa-list-ul"></i>
+                        My Reports
+                    </a>
+                    <a href="<?php echo $app_base; ?>/student/add-item.php" class="nav-link mobile-sidebar-link">
+                        <i class="fas fa-plus-circle"></i>
+                        Post New Item
+                    </a>
+                    <a href="<?php echo $app_base; ?>/student/claims.php" class="nav-link mobile-sidebar-link">
+                        <i class="fas fa-gavel"></i>
+                        Manage Claims
+                    </a>
+                    <a href="<?php echo $app_base; ?>/student/messages.php" class="nav-link mobile-sidebar-link">
+                        <i class="fas fa-envelope"></i>
+                        Message Box
+                    </a>
+                    <a href="<?php echo $app_base; ?>/logout.php" class="btn btn-primary nav-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </a>
+                <?php endif; ?>
+                <?php if ($is_logged_in && $user_role !== 'student'): ?>
                     <!-- Role-Based Dashboard -->
-
-                    <a
-                        href="<?php echo $dashboard_link; ?>"
-                        class="nav-link nav-highlight"
-                    >
+                    <a href="<?php echo $dashboard_link; ?>" class="nav-link nav-highlight" >
 
                         <i class="fas fa-th-large"></i>
 
@@ -184,70 +143,34 @@ if ($is_logged_in) {
                             echo 'Student Dashboard';
                         }
                         ?>
-
                     </a>
-
-
                     <!-- Student Navigation -->
-
                     <?php if ($user_role === 'student'): ?>
-
-                        <a
-                            href="<?php echo $app_base; ?>/student/messages.php"
-                            class="nav-link"
-                        >
+                        <a href="<?php echo $app_base; ?>/student/messages.php"
+                            class="nav-link" >
                             <i class="fas fa-envelope"></i>
                             Messages
                         </a>
-
                     <?php endif; ?>
-
-
                     <!-- Profile -->
-
                     <?php if ($user_role === 'student' || $user_role === 'staff'): ?>
-
-                        <a
-                            href="<?php echo $app_base; ?>/student/profile.php"
-                            class="nav-link"
-                        >
+                        <a href="<?php echo $app_base; ?>/student/profile.php" class="nav-link" >
                             <i class="fas fa-user-circle"></i>
                             Profile
                         </a>
-
                     <?php endif; ?>
-
-
                     <!-- Logout -->
-
-                    <a
-                        href="<?php echo $app_base; ?>/logout.php"
-                        class="nav-btn"
-                    >
-
+                    <a href="<?php echo $app_base; ?>/logout.php" class="nav-btn">
                         <i class="fas fa-sign-out-alt"></i>
-
                         Logout
-
                     </a>
-
-
-                <?php else: ?>
-
-
+                <?php elseif (!$is_logged_in): ?>
                     <!-- Guest Navigation -->
-
                     <a href="<?php echo $app_base; ?>/login.php" class="nav-link"><i class="fas fa-sign-in-alt"></i>Login</a>
-                    <a href="<?php echo $app_base; ?>/register.php" class="nav-btn"><i class="fas fa-user-plus"></i> Register </a>
                 <?php endif; ?>
-
             </nav>
-
         </div>
-
     </header>
-
-
     <!-- Page Content -->
 
     <main class="page-container">

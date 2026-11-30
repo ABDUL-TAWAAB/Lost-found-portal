@@ -24,18 +24,22 @@ $error_msg = "";
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['action_type']) && $_POST['action_type'] === 'update_status') {
         $item_id = (int)$_POST['item_id'];
-        $new_status = sanitize_input($_POST['status']);
-        
-        $update_query = "UPDATE items SET status = ? WHERE id = ?";
-        $stmt = mysqli_prepare($conn, $update_query);
-        if ($stmt) {
-            mysqli_stmt_bind_param($stmt, "si", $new_status, $item_id);
-            if (mysqli_stmt_execute($stmt)) {
-                $success_msg = "Item status successfully updated to '" . ucfirst($new_status) . "'.";
-            } else {
-                $error_msg = "Failed to update item status.";
+        $new_status = $_POST['status'] ?? '';
+
+        if (!is_string($new_status) || !in_array($new_status, get_item_statuses(), true)) {
+            $error_msg = "Invalid item status.";
+        } else {
+            $update_query = "UPDATE items SET status = ? WHERE id = ?";
+            $stmt = mysqli_prepare($conn, $update_query);
+            if ($stmt) {
+                mysqli_stmt_bind_param($stmt, "si", $new_status, $item_id);
+                if (mysqli_stmt_execute($stmt)) {
+                    $success_msg = "Item status successfully updated to '" . $new_status . "'.";
+                } else {
+                    $error_msg = "Failed to update item status.";
+                }
+                mysqli_stmt_close($stmt);
             }
-            mysqli_stmt_close($stmt);
         }
     }
     
@@ -59,7 +63,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 // 5. Retrieve filter inputs
 $search_query = isset($_GET['q']) ? trim($_GET['q']) : '';
 $filter_type = isset($_GET['type']) ? trim($_GET['type']) : '';
-$filter_status = isset($_GET['status']) ? trim($_GET['status']) : '';
+$filter_status = '';
+if (isset($_GET['status'])) {
+    if (!is_string($_GET['status'])) {
+        $error_msg = "Invalid status filter.";
+    } else {
+        $filter_status = trim($_GET['status']);
+    }
+}
+if ($filter_status !== '' && !in_array($filter_status, get_item_statuses(), true)) {
+    $filter_status = '';
+    $error_msg = "Invalid status filter.";
+}
 $filter_category = isset($_GET['category']) ? (int)$_GET['category'] : 0;
 
 // Fetch Categories for dropdown
@@ -206,10 +221,11 @@ include_once '../includes/header.php';
                     <label style="font-size: 0.85rem; font-weight: 600; color: var(--dark-charcoal); display: block; margin-bottom: 0.3rem;">Status</label>
                     <select name="status" style="width: 100%; padding: 0.5rem 0.75rem; border: 1px solid var(--border-gray); border-radius: 6px; font-size: 0.9rem;">
                         <option value="">All Statuses</option>
-                        <option value="Open" <?php echo $filter_status === 'Open' ? 'selected' : ''; ?>>Open</option>
-                        <option value="Claimed" <?php echo $filter_status === 'Claimed' ? 'selected' : ''; ?>>Claimed</option>
-                        <option value="Returned" <?php echo $filter_status === 'Returned' ? 'selected' : ''; ?>>Returned</option>
-                        <option value="Closed" <?php echo $filter_status === 'Closed' ? 'selected' : ''; ?>>Closed</option>
+                        <?php foreach (get_item_statuses() as $item_status): ?>
+                            <option value="<?php echo $item_status; ?>" <?php echo $filter_status === $item_status ? 'selected' : ''; ?>>
+                                <?php echo $item_status; ?>
+                            </option>
+                        <?php endforeach; ?>
                     </select>
                 </div>
 
@@ -273,10 +289,11 @@ include_once '../includes/header.php';
                                             <input type="hidden" name="action_type" value="update_status">
                                             <input type="hidden" name="item_id" value="<?php echo $item['id']; ?>">
                                             <select name="status" onchange="this.form.submit()" style="padding: 0.25rem 0.4rem; font-size: 0.8rem; border-radius: 6px; border: 1px solid var(--border-gray);">
-                                                <option value="Open" <?php echo $item['status'] === 'Open' ? 'selected' : ''; ?>>Open</option>
-                                                <option value="Claimed" <?php echo $item['status'] === 'Claimed' ? 'selected' : ''; ?>>Claimed</option>
-                                                <option value="Returned" <?php echo $item['status'] === 'Returned' ? 'selected' : ''; ?>>Returned</option>
-                                                <option value="Closed" <?php echo $item['status'] === 'Closed' ? 'selected' : ''; ?>>Closed</option>
+                                                <?php foreach (get_item_statuses() as $item_status): ?>
+                                                    <option value="<?php echo $item_status; ?>" <?php echo $item['status'] === $item_status ? 'selected' : ''; ?>>
+                                                        <?php echo $item_status; ?>
+                                                    </option>
+                                                <?php endforeach; ?>
                                             </select>
                                         </form>
                                     </td>

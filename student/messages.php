@@ -541,7 +541,7 @@ include_once '../includes/header.php';
     }
 </style>
 
-<div class="dashboard-layout">
+<div class="dashboard-layout student-page-layout">
     
     <!-- Sidebar Panel -->
     <aside class="dash-sidebar">

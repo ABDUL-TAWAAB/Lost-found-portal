@@ -17,7 +17,20 @@ $cat_result = mysqli_query($conn, $cat_query);
 $keyword = isset($_GET['keyword']) ? sanitize_input($_GET['keyword']) : "";
 $category_id = isset($_GET['category']) ? (int)$_GET['category'] : 0;
 $type = isset($_GET['type']) ? sanitize_input($_GET['type']) : "all";
-$status = isset($_GET['status']) ? sanitize_input($_GET['status']) : "Open"; // Defaults to showing Open items
+$status_filter_error = '';
+if (!isset($_GET['status'])) {
+    $status = 'Open';
+} elseif (!is_string($_GET['status'])) {
+    $status = 'Open';
+    $status_filter_error = 'Invalid status filter. Showing Open items.';
+} else {
+    $status = sanitize_input($_GET['status']);
+}
+$item_statuses = get_item_statuses();
+if ($status !== 'all' && !in_array($status, $item_statuses, true)) {
+    $status = 'Open';
+    $status_filter_error = 'Invalid status filter. Showing Open items.';
+}
 $location = isset($_GET['location']) ? sanitize_input($_GET['location']) : "";
 
 // 4. Construct SQL dynamically based on selected filters
@@ -53,7 +66,7 @@ if ($type !== "all") {
     $param_types .= "s";
 }
 
-// Filter by status (Open / claimed / recovered / archived)
+// Filter by canonical report status.
 if ($status !== "all") {
     $sql .= " AND i.status = ?";
     $params[] = $status;
@@ -94,6 +107,10 @@ include_once 'includes/header.php';
         <p>Use the filters below to narrow down your search for lost or found items.</p>
     </div>
 
+    <?php if ($status_filter_error !== ''): ?>
+        <div class="alert alert-danger" role="alert"><?php echo htmlspecialchars($status_filter_error); ?></div>
+    <?php endif; ?>
+
     <!-- Search Form -->
     <form action="search.php" method="GET" class="search-filter-form">
         <div class="filter-row">
@@ -132,8 +149,8 @@ include_once 'includes/header.php';
                 <select id="status" name="status">
                     <option value="all" <?php echo $status === 'all' ? 'selected' : ''; ?>>All Statuses</option>
                     <option value="Open" <?php echo $status === 'Open' ? 'selected' : ''; ?>>Open (Unresolved)</option>
-                    <option value="claimed" <?php echo $status === 'claimed' ? 'selected' : ''; ?>>Claimed</option>
-                    <option value="recovered" <?php echo $status === 'recovered' ? 'selected' : ''; ?>>Recovered</option>
+                    <option value="Claimed" <?php echo $status === 'Claimed' ? 'selected' : ''; ?>>Claimed</option>
+                    <option value="Returned" <?php echo $status === 'Returned' ? 'selected' : ''; ?>>Returned</option>
                 </select>
             </div>
 

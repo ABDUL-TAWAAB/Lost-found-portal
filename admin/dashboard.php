@@ -21,18 +21,22 @@ $error_msg = "";
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['action_type']) && $_POST['action_type'] === 'update_item_status') {
         $item_id = (int)$_POST['item_id'];
-        $new_status = sanitize_input($_POST['status']);
-        
-        $update_query = "UPDATE items SET status = ? WHERE id = ?";
-        $stmt = mysqli_prepare($conn, $update_query);
-        if ($stmt) {
-            mysqli_stmt_bind_param($stmt, "si", $new_status, $item_id);
-            if (mysqli_stmt_execute($stmt)) {
-                $success_msg = "Item status successfully updated to '" . ucfirst($new_status) . "'.";
-            } else {
-                $error_msg = "Failed to update item status.";
+        $new_status = $_POST['status'] ?? '';
+
+        if (!is_string($new_status) || !in_array($new_status, get_item_statuses(), true)) {
+            $error_msg = "Invalid item status.";
+        } else {
+            $update_query = "UPDATE items SET status = ? WHERE id = ?";
+            $stmt = mysqli_prepare($conn, $update_query);
+            if ($stmt) {
+                mysqli_stmt_bind_param($stmt, "si", $new_status, $item_id);
+                if (mysqli_stmt_execute($stmt)) {
+                    $success_msg = "Item status successfully updated to '" . $new_status . "'.";
+                } else {
+                    $error_msg = "Failed to update item status.";
+                }
+                mysqli_stmt_close($stmt);
             }
-            mysqli_stmt_close($stmt);
         }
     }
     
@@ -59,7 +63,7 @@ $total_items = get_count($conn, "SELECT COUNT(*) FROM items");
 $total_lost = get_count($conn, "SELECT COUNT(*) FROM items WHERE item_type = 'lost'");
 $total_found = get_count($conn, "SELECT COUNT(*) FROM items WHERE item_type = 'found'");
 $total_pending_claims = get_count($conn, "SELECT COUNT(*) FROM claims WHERE owner_response = 'pending'");
-$total_resolved = get_count($conn, "SELECT COUNT(*) FROM items WHERE status = 'claimed' OR status = 'recovered'");
+$total_returned = get_count($conn, "SELECT COUNT(*) FROM items WHERE status = 'Returned'");
 
 // 6. Fetch Recent Reports Log (5 most recent items)
 $recent_items_query = "SELECT i.*, c.category_name, u.full_name as poster_name, u.email as poster_email 
@@ -175,8 +179,8 @@ include_once '../includes/header.php';
             <div class="stat-card">
                 <div class="stat-icon bg-light-green text-green"><i class="fas fa-check-circle"></i></div>
                 <div class="stat-info">
-                    <h3><?php echo $total_resolved; ?></h3>
-                    <p>Resolved Items</p>
+                    <h3><?php echo $total_returned; ?></h3>
+                    <p>Returned Items</p>
                 </div>
             </div>
             <div class="stat-card">
@@ -254,8 +258,8 @@ include_once '../includes/header.php';
             </div>
 
             <?php if (count($recent_items) > 0): ?>
-                <div class="table-responsive">
-                    <table class="styled-table">
+                <div class="table-responsive mobile-card-table-wrapper">
+                    <table class="styled-table mobile-card-table">
                         <thead>
                             <tr>
                                 <th>Photo</th>
@@ -271,33 +275,34 @@ include_once '../includes/header.php';
                         <tbody>
                             <?php foreach ($recent_items as $item): ?>
                                 <tr>
-                                    <td>
+                                    <td data-label="Photo">
                                         <img src="<?php echo $base_path; ?>assets/uploads/<?php echo htmlspecialchars($item['image']); ?>" alt="Thumbnail" class="table-thumbnail" onerror="this.src='../assets/uploads/default_item.jpg';">
                                     </td>
-                                    <td>
+                                    <td data-label="Title & Category">
                                         <strong><?php echo htmlspecialchars($item['title']); ?></strong>
                                         <br><small class="text-muted"><?php echo htmlspecialchars($item['category_name']); ?></small>
                                     </td>
-                                    <td><?php echo get_type_badge($item['item_type']); ?></td>
-                                    <td>
+                                    <td data-label="Type"><?php echo get_type_badge($item['item_type']); ?></td>
+                                    <td data-label="Reported By">
                                         <strong><?php echo htmlspecialchars($item['poster_name']); ?></strong>
                                         <br><small class="text-muted"><?php echo htmlspecialchars($item['poster_email']); ?></small>
                                     </td>
-                                    <td><?php echo format_date($item['date_lost_found']); ?></td>
-                                    <td><?php echo get_status_badge($item['status']); ?></td>
-                                    <td>
+                                    <td data-label="Date"><?php echo format_date($item['date_lost_found']); ?></td>
+                                    <td data-label="Status"><?php echo get_status_badge($item['status']); ?></td>
+                                    <td data-label="Change Status">
                                         <form action="dashboard.php" method="POST" style="display: flex; gap: 0.3rem;">
                                             <input type="hidden" name="action_type" value="update_item_status">
                                             <input type="hidden" name="item_id" value="<?php echo $item['id']; ?>">
                                             <select name="status" onchange="this.form.submit()" style="padding: 0.25rem 0.4rem; font-size: 0.8rem; border-radius: 6px; border: 1px solid var(--border-gray);">
-                                                <option value="Open" <?php echo $item['status'] === 'Open' ? 'selected' : ''; ?>>Open</option>
-                                                <option value="Claimed" <?php echo $item['status'] === 'Claimed' ? 'selected' : ''; ?>>Claimed</option>
-                                                <option value="Returned" <?php echo $item['status'] === 'Returned' ? 'selected' : ''; ?>>Returned</option>
-                                                <option value="Closed" <?php echo $item['status'] === 'Closed' ? 'selected' : ''; ?>>Closed</option>
+                                                <?php foreach (get_item_statuses() as $item_status): ?>
+                                                    <option value="<?php echo $item_status; ?>" <?php echo $item['status'] === $item_status ? 'selected' : ''; ?>>
+                                                        <?php echo $item_status; ?>
+                                                    </option>
+                                                <?php endforeach; ?>
                                             </select>
                                         </form>
                                     </td>
-                                    <td>
+                                    <td data-label="Actions">
                                         <div class="action-buttons-group" style="display: flex; flex-direction: column; gap: 0.3rem; align-items: flex-start">
                                             <a href="<?php echo $base_path; ?>item.php?id=<?php echo $item['id']; ?>" class="btn btn-outline" style="padding: 0.3rem 0.5rem; font-size: 0.8rem;" title="View Public Page"><i class="far fa-eye"></i></a>
                                             <a href="../student/edit-item.php?id=<?php echo $item['id']; ?>" class="btn btn-primary" style="padding: 0.3rem 0.5rem; font-size: 0.8rem;" title="Edit Report"><i class="far fa-edit"></i></a>

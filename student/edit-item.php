@@ -44,6 +44,8 @@ if (!$item) {
     exit();
 }
 
+$editable_statuses = get_reporter_item_statuses($item['status']);
+
 // 4. Fetch categories from DB for the selection list
 $cat_query = "SELECT * FROM categories ORDER BY category_name ASC";
 $cat_result = mysqli_query($conn, $cat_query);
@@ -59,11 +61,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $brand = sanitize_input($_POST['brand']);
     $location = sanitize_input($_POST['location']);
     $date_lost_found = sanitize_input($_POST['date_lost_found']);
-    $status = sanitize_input($_POST['status']);
+    $status = $_POST['status'] ?? '';
     
     // Validate inputs
-    if (empty($title) || empty($description) || empty($item_type) || $category_id <= 0 || empty($location) || empty($date_lost_found) || empty($status)) {
+    if (empty($title) || empty($description) || empty($item_type) || $category_id <= 0 || empty($location) || empty($date_lost_found)) {
         $error_msg = "Please fill in all required fields.";
+    } elseif (!is_string($status) || !in_array($status, $editable_statuses, true)) {
+        $error_msg = "That status change is not allowed.";
     } else {
         // Handle optional replacement image upload
         $image_name = $item['image']; // Default to current image
@@ -114,7 +118,7 @@ $base_path = "../";
 include_once '../includes/header.php';
 ?>
 
-<div class="dashboard-layout">
+<div class="dashboard-layout student-page-layout">
     
     <!-- Sidebar -->
     <aside class="dash-sidebar">
@@ -209,11 +213,16 @@ include_once '../includes/header.php';
                 <div class="form-group">
                     <label for="status">Resolution Status <span class="required">*</span></label>
                     <select id="status" name="status" required>
-                        <option value="Open" <?php echo $item['status'] === 'Open' ? 'selected' : ''; ?>>Open (Still unknown)</option>
-                        <option value="claimed" <?php echo $item['status'] === 'Claimed' ? 'selected' : ''; ?>>Claimed</option>
-                        <option value="Returned" <?php echo $item['status'] === 'Returned' ? 'selected' : ''; ?>>Returned</option>
-                        <option value="Closed" <?php echo $item['status'] === 'Closed' ? 'selected' : ''; ?>>Closed</option>
+                        <?php foreach (get_item_statuses() as $editable_status): ?>
+                            <?php $can_select_status = in_array($editable_status, $editable_statuses, true); ?>
+                            <option value="<?php echo $editable_status; ?>" <?php echo $item['status'] === $editable_status ? 'selected' : ''; ?> <?php echo $can_select_status ? '' : 'disabled'; ?>>
+                                <?php echo $editable_status === 'Claimed' && !$can_select_status
+                                    ? 'Claimed (requires approved claim)'
+                                    : $editable_status; ?>
+                            </option>
+                        <?php endforeach; ?>
                     </select>
+                    <small class="text-muted" style="display: block; margin-top: 0.4rem;">Claimed is set automatically when a claim is approved. You can mark the item Returned after handoff.</small>
                 </div>
 
                 <div class="form-group span-2">

@@ -34,9 +34,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             mysqli_stmt_bind_param($stmt, "si", $new_response, $claim_id);
             if (mysqli_stmt_execute($stmt)) {
                 
-                // If claim is approved by admin, set item status to 'claimed' or 'recovered'
+                // An approved claim moves its item to Claimed until handoff.
                 if ($new_response === 'approved') {
-                    $item_update = "UPDATE items SET status = 'claimed' WHERE id = ?";
+                    $item_update = "UPDATE items SET status = 'Claimed' WHERE id = ?";
                     $i_stmt = mysqli_prepare($conn, $item_update);
                     if ($i_stmt) {
                         mysqli_stmt_bind_param($i_stmt, "i", $item_id);

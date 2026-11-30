@@ -5,10 +5,10 @@
 // status badges formatting, statistics retrieval, and image upload.
 // =================================================================
 
-/**
- * Sanitizes user input to prevent Cross-Site Scripting (XSS) attacks.
- * htmlspecialchars() converts HTML tags into plain text representations.
- * Example: "<script>" becomes "&lt;script&gt;"
+/*
+  Sanitizes user input to prevent Cross-Site Scripting (XSS) attacks.
+  htmlspecialchars() converts HTML tags into plain text representations.
+  Example: "<script>" becomes "&lt;script&gt;"
  */
 function sanitize_input($data) {
     $data = trim($data);             // Remove leading/trailing whitespaces
@@ -37,7 +37,30 @@ function get_type_badge($item_type) {
 }
 
 /**
- * Returns HTML for a styled badge representing the item status (Open, claimed, recovered, archived)
+ * Returns the canonical statuses accepted by the items table.
+ */
+function get_item_statuses() {
+    return ['Open', 'Claimed', 'Returned'];
+}
+
+/**
+ * Return reporter-selectable statuses while keeping Claimed approval-driven.
+ */
+function get_reporter_item_statuses($current_status) {
+    switch ($current_status) {
+        case 'Open':
+            return ['Open', 'Returned'];
+        case 'Claimed':
+            return ['Claimed', 'Returned'];
+        case 'Returned':
+            return ['Returned'];
+        default:
+            return [];
+    }
+}
+
+/**
+ * Returns HTML for a styled badge representing the item status.
  */
 function get_status_badge($status) {
     $status = strtolower($status);
@@ -47,14 +70,8 @@ function get_status_badge($status) {
         case 'claimed':
             return '<span class="status-badge status-claimed"><i class="fas fa-check-circle"></i> Claimed</span>';
         case 'returned':
-        case 'recovered':
-            return '<span class="status-badge status-recovered">
+            return '<span class="status-badge status-returned">
                 <i class="fas fa-handshake"></i> Returned
-            </span>';
-
-        case 'archived':
-            return '<span class="status-badge status-archived">
-                <i class="fas fa-archive"></i> Archived
             </span>';
         default:
             return '<span class="status-badge">' .
@@ -71,10 +88,10 @@ function format_date($date_string) {
     return date("M d, Y", strtotime($date_string));
 }
 
-/**
- * Securely handles item/profile image uploads.
- * Renames the file to prevent conflicts and verifies standard mime types.
- * Returns the new filename if successful, or false on error.
+/*
+    Securely handles item/profile image uploads.
+    Renames the file to prevent conflicts and verifies standard mime types.
+    Returns the new filename if successful, or false on error.
  */
 function upload_image($file_array, $target_dir, $default_image = 'default.png') {
     // If no file was uploaded, or there is an upload error
@@ -117,9 +134,9 @@ function upload_image($file_array, $target_dir, $default_image = 'default.png') 
     return false;
 }
 
-/**
- * Utility function to query count from database tables.
- * Used for administrative reports and dashboards.
+/*
+  Utility function to query count from database tables.
+  Used for administrative reports and dashboards.
  */
 function get_count($conn, $query, $params = [], $types = '') {
     $stmt = mysqli_prepare($conn, $query);
